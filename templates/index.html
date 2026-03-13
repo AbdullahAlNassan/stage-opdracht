@@ -11,15 +11,33 @@
 
     <h1>Welkom bij de Project Applicatie</h1>
 
-    <p>Kies een optie:</p>
+    {% if session.get("user_id") %}
+        <p>Je bent ingelogd.</p>
+
+        <div>
+            <a href="{{ url_for('logout') }}">
+                <button>Uitloggen</button>
+            </a>
+        </div>
+    {% else %}
+        <p>Kies een optie:</p>
+
+        <div>
+            <a href="{{ url_for('login') }}">
+                <button>Inloggen</button>
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                <button>Registreren</button>
+            </a>
+        </div>
+    {% endif %}
+
+    <br>
 
     <div>
-        <a href="{{ url_for('login') }}">
-            <button>Inloggen</button>
-        </a>
-
-        <a href="{{ url_for('register') }}">
-            <button>Registreren</button>
+        <a href="{{ url_for('projects') }}">
+            <button>Bekijk projecten</button>
         </a>
     </div>
 

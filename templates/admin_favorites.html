@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Favorieten per student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Favorieten per student</h1>
+
+    <a href="{{ url_for('projects') }}">Terug naar projecten</a>
+    <br><br>
+
+    {% if favorites %}
+        <table border="1" cellpadding="5" cellspacing="0">
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Favoriet project</th>
+            </tr>
+            {% for row in favorites %}
+                <tr>
+                    <td>{{ row["student_name"] }}</td>
+                    <td>{{ row["student_email"] }}</td>
+                    <td>{{ row["project_title"] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Er zijn nog geen favorieten.</p>
+    {% endif %}
+</body>
+</html>

@@ -44,6 +44,20 @@ CREATE TABLE IF NOT EXISTS registrations (
 )
 """)
 
+# -----------------------------
+# Favorites (favoriete projecten) tabel
+# -----------------------------
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS favorites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    project_id INTEGER NOT NULL,
+    UNIQUE(user_id, project_id),
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    FOREIGN KEY(project_id) REFERENCES projects(id)
+)
+""")
+
 # Commit en verbinding sluiten
 conn.commit()
 conn.close()
